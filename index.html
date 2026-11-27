@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<title>ARAADI PRO – أدوات المهنيين</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./lib/leaflet.css">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>ARAADI PRO</b><small>أدوات المهنيين · خرائط · طبوغرافيا</small></div>
+  <div class="top-actions"><button id="btnLocate" title="موقعي">📍</button></div>
+</header>
+
+<main>
+  <section id="page-map" class="page active">
+    <div class="searchbar"><input id="q" type="search" placeholder="ابحث برقم قطعة من الرسم المستورد (DXF)…"></div>
+    <div id="map"></div>
+    <div id="layerbar"><button data-m="0">🗺️ خريطة</button><button data-m="1">🛰️ قمر صناعي</button><button data-m="2">🛰️ + أسماء</button></div>
+    <div id="fab">
+      <button onclick="startMeasure()" title="قياس">📐<small>قياس</small></button>
+      <button onclick="go('pro');selectTool('cad')" title="DXF">📁<small>DXF</small></button>
+      <button onclick="go('pro');selectTool('ai')" title="وثائق">📄<small>وثائق</small></button>
+    </div>
+    <div id="sheet" class="sheet hidden"></div>
+    <div class="map-note">⚠️ الحسابات تقريبية، وليست بديلاً عن عمل مهندس طبوغرافي ولا إثباتاً للملكية.</div>
+  </section>
+
+  <section id="page-pro" class="page">
+    <h2>🧰 الأدوات</h2>
+    <div class="tabs" id="toolTabs">
+      <button data-t="measure" class="on">📐 قياس</button>
+      <button data-t="cad">📁 DXF / CAD</button>
+      <button data-t="ai">📄 وثائق + OCR</button>
+      <button data-t="convert">🔄 تحويل</button>
+      <button data-t="build">🏗️ صلاحية البناء</button>
+      <button data-t="slope">⛰️ الانحدار</button>
+    </div>
+    <div id="tool"></div>
+  </section>
+</main>
+
+<nav class="bottom">
+  <button data-p="map" class="on"><span>🗺️</span>الخريطة</button>
+  <button data-p="pro"><span>🧰</span>الأدوات</button>
+</nav>
+<div id="toast"></div>
+
+<script src="./lib/leaflet.js"></script>
+<script src="./lib/pdf.min.js"></script>
+<script src="./lib/xlsx.mini.min.js"></script>
+<script src="./lib/proj4.js"></script>
+<script src="./js/geo.js"></script>
+<script src="./js/data.js"></script>
+<script src="./js/app.js"></script>
+<script src="./js/tools.js"></script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
