@@ -231,19 +231,21 @@ function renderCadSearch() {
 }
 function cadFocusText(i) { const t = cadTexts[i]; if (t.poly) cadFocus(t.poly.id); else { go('map'); map.setView(t.ll, 19); } }
 function cadFocus(id) {
-  const p = cadPolys[id]; if (!p) return; go('map'); setTimeout(() => { map.invalidateSize(); map.fitBounds(L.latLngBounds(p.ll), { maxZoom: 19, paddingBottomRight: [0, 260] }); openCadSheet(p); }, 80);
+  const p = cadPolys[id]; if (!p) return; go('map'); setTimeout(() => { map.invalidateSize(); map.fitBounds(L.latLngBounds(p.ll), { maxZoom: 19, paddingBottomRight: [0, 150] }); openCadSheet(p); }, 80);
 }
 function openCadSheet(p) {
   cadHi.clearLayers(); L.polygon(p.ll, { color: '#ffd400', weight: 4, fillOpacity: .15 }).addTo(cadHi);
   const crs = DB.get('crs', 'nord'), cx = p.xy.reduce((s, q) => s + q[0], 0) / p.xy.length, cy = p.xy.reduce((s, q) => s + q[1], 0) / p.xy.length, g = fromXY(cx, cy, crs);
   const sh = $('#sheet');
   sh.innerHTML = `<button class="x" onclick="$('#sheet').classList.add('hidden');cadHi.clearLayers()">✕</button>
-  <h3>قطعة من الرسم ${p.texts.length ? '— ' + esc(p.texts.join(' · ')) : ''}</h3><span class="badge">${esc(p.ly)}</span><span class="badge warn">من ملف CAD — غير موثق</span>
-  <table class="kv"><tr><td>المساحة</td><td>${fmtArea(p.area)}</td></tr><tr><td>المحيط</td><td>${fmt(p.per)} م</td></tr><tr><td>عدد النقاط</td><td>${p.xy.length}</td></tr>
-  <tr><td>X, Y (المركز)</td><td dir="ltr">${cx.toFixed(2)} , ${cy.toFixed(2)}</td></tr><tr><td>GPS</td><td dir="ltr">${g[0].toFixed(6)}, ${g[1].toFixed(6)}</td></tr></table>
-  <div class="btnrow"><button class="primary" onclick="cadMeasure(${p.id})">📐 قياس / تصدير</button><button class="ghost" onclick="cadCopy(${p.id})">📋 نسخ X,Y</button><button class="ghost" onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=${g[0]},${g[1]}','_blank')">🧭 الطريق</button></div>
-  <h3>رؤوس القطعة</h3><div style="overflow:auto;max-height:160px"><table class="kv" dir="ltr" style="text-align:right"><tr><td><b>#</b></td><td><b>X</b></td><td><b>Y</b></td></tr>${p.xy.slice(0, 60).map((q, i) => `<tr><td>${i + 1}</td><td>${q[0].toFixed(2)}</td><td>${q[1].toFixed(2)}</td></tr>`).join('')}</table></div>
-  <p class="muted">⚠️ معلومات مستخرجة من ملف الرسم فقط، وليست إثباتاً للملكية.</p>`;
+  <h3>${p.texts.length ? 'قطعة ' + esc(p.texts.join(' · ')) : 'قطعة من الرسم'}</h3>
+  <div class="sum"><b>${fmtArea(p.area)}</b><span>المحيط ${fmt(p.per)} م</span><span>${p.xy.length} نقطة</span></div>
+  <div class="btnrow"><button class="primary" onclick="cadMeasure(${p.id})">📐 قياس / تصدير</button><button class="ghost" onclick="cadCopy(${p.id})">📋 نسخ X,Y</button><button class="ghost" onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=${g[0]},${g[1]}','_blank')">🧭</button></div>
+  <details><summary>التفاصيل والإحداثيات</summary>
+  <span class="badge">${esc(p.ly)}</span><span class="badge warn">من ملف CAD — غير موثق</span>
+  <table class="kv"><tr><td>X, Y (المركز)</td><td dir="ltr">${cx.toFixed(2)} , ${cy.toFixed(2)}</td></tr><tr><td>GPS</td><td dir="ltr">${g[0].toFixed(6)}, ${g[1].toFixed(6)}</td></tr></table>
+  <div style="overflow:auto;max-height:140px"><table class="kv" dir="ltr" style="text-align:right"><tr><td><b>#</b></td><td><b>X</b></td><td><b>Y</b></td></tr>${p.xy.slice(0, 60).map((q, i) => `<tr><td>${i + 1}</td><td>${q[0].toFixed(2)}</td><td>${q[1].toFixed(2)}</td></tr>`).join('')}</table></div>
+  <p class="muted">⚠️ معلومات من ملف الرسم فقط، ليست إثباتاً للملكية.</p></details>`;
   sh.classList.remove('hidden');
 }
 function cadCopy(id) { const p = cadPolys[id]; const txt = p.xy.map((q, i) => `P${i + 1}\t${q[0].toFixed(2)}\t${q[1].toFixed(2)}`).join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('تم النسخ'), () => toast('تعذر النسخ')); }

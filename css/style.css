@@ -13,7 +13,11 @@ main{flex:1;position:relative;overflow:hidden}
 .searchbar{position:absolute;z-index:500;top:10px;inset-inline:10px}
 .searchbar input{width:100%;padding:12px 16px;border-radius:14px;border:0;box-shadow:0 2px 10px #0003;font:inherit;font-size:15px}
 .map-note{position:absolute;z-index:400;bottom:6px;inset-inline:8px;background:#fffd;border-radius:8px;font-size:11px;padding:4px 8px;text-align:center;color:var(--mut);pointer-events:none}
-.sheet{position:absolute;z-index:600;bottom:0;inset-inline:0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 20px #0003;padding:14px 16px 18px;max-height:68%;overflow:auto}
+.sheet{position:absolute;z-index:600;bottom:0;inset-inline:0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 20px #0003;padding:10px 14px 12px;max-height:40%;overflow:auto}
+.sheet h3{margin:0 0 4px;font-size:16px;padding-inline-start:30px}
+.sheet .sum{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:13px;margin-bottom:6px}.sheet .sum b{font-size:17px;color:var(--g)}
+.sheet details{margin-top:6px}.sheet summary{cursor:pointer;font-weight:700;color:var(--g2)}
+@media(min-width:800px){.sheet{inset-inline:auto;inset-inline-end:12px;bottom:12px;width:340px;max-height:60%;border-radius:14px}}
 .sheet.hidden{display:none}
 .sheet .x{position:absolute;top:8px;inset-inline-start:12px;background:none;border:0;font-size:22px}
 .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;background:#e8f1ee;color:var(--g);margin:2px}
